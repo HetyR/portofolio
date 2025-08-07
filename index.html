@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Developer</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: #2d3748;
+        background: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      /* Subtle background pattern */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(0, 0, 0, 0.15) 1px,
+          transparent 0
+        );
+        background-size: 20px 20px;
+        opacity: 0.02;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(248, 250, 252, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a202c;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: #1e40af;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #1e40af;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        position: relative;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-text .subtitle {
+        font-size: 1.3rem;
+        color: #64748b;
+        margin-bottom: 2rem;
+        font-weight: 400;
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+        color: #475569;
+        margin-bottom: 2.5rem;
+        line-height: 1.7;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: #1e40af;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 64, 175, 0.4);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #1e40af;
+        border: 2px solid #1e40af;
+      }
+
+      .btn-secondary:hover {
+        background: #1e40af;
+        color: white;
+      }
+
+      .hero-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-visual {
+        width: 400px;
+        height: 400px;
+        background: white;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-visual::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(30, 64, 175, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      .hero-visual i {
+        font-size: 8rem;
+        color: #1e40af;
+        opacity: 0.1;
+      }
+
+      /* Sections */
+      .section {
+        padding: 5rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #64748b;
+        margin-bottom: 4rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* About Section */
+      .about {
+        background: white;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-image {
+        text-align: center;
+      }
+
+      .about-avatar {
+        width: 280px;
+        height: 280px;
+        border-radius: 1rem;
+        background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-avatar i {
+        font-size: 6rem;
+        color: #64748b;
+      }
+
+      .about-text h3 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #1a202c;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-text p {
+        font-size: 1.1rem;
+        color: #475569;
+        margin-bottom: 1.5rem;
+        line-height: 1.7;
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .skill-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .skill-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .skill-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .skill-icon {
+        width: 3rem;
+        height: 3rem;
+        background: #e0f2fe;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+      }
+
+      .skill-icon i {
+        font-size: 1.5rem;
+        color: #0284c7;
+      }
+
+      .skill-card h3 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1a202c;
+      }
+
+      .skill-list {
+        list-style: none;
+      }
+
+      .skill-list li {
+        padding: 0.5rem 0;
+        color: #475569;
+        font-size: 1rem;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .skill-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #0284c7;
+        font-weight: bold;
+      }
+
+      /* Projects Section */
+      .projects {
+        background: white;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .project-card {
+        background: #f8fafc;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .project-header {
+        background: white;
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .project-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1a202c;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-role {
+        font-size: 0.9rem;
+        color: #0284c7;
+        font-weight: 500;
+      }
+
+      .project-body {
+        padding: 1.5rem;
+      }
+
+      .project-description {
+        color: #475569;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tech-tag {
+        background: #e0f2fe;
+        color: #0c4a6e;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: #1a202c;
+        color: white;
+      }
+
+      .contact .section-title {
+        color: white;
+      }
+
+      .contact .section-subtitle {
+        color: #a0aec0;
+      }
+
+      .contact-content {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .contact-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2rem;
+        border-radius: 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .contact-item:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .contact-item i {
+        font-size: 2rem;
+        color: #60a5fa;
+        margin-bottom: 1rem;
+      }
+
+      .contact-item h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: #e2e8f0;
+      }
+
+      .contact-item p {
+        color: #a0aec0;
+        font-size: 0.95rem;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 1rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 2rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-visual {
+          width: 280px;
+          height: 280px;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 2rem;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .section {
+          padding: 3rem 0;
+        }
+      }
+
+      /* Smooth animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="#home" class="logo">Portfolio</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Tentang Saya</a></li>
+          <li><a href="#skills">Kemampuan</a></li>
+          <li><a href="#projects">Project</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text">
+              <h1>Fullstack Developer</h1>
+              <p class="subtitle">Pengembang Web & Desainer UI/UX</p>
+              <p>
+                Antusias dalam menciptakan solusi digital yang elegan untuk
+                menyelesaikan masalah dunia nyata. Saya menguasai teknologi web
+                modern dan prinsip desain yang berpusat pada pengguna.
+              </p>
+              <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Lihat Karya Saya</a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+              </div>
+            </div>
+            <div class="hero-image">
+              <div class="hero-visual">
+                <i class="fas fa-code"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="container">
+          <h2 class="section-title">Tentang Saya</h2>
+          <p class="section-subtitle">
+            Kenali lebih jauh latar belakang saya dan apa yang menjadi semangat
+            saya dalam dunia pengembangan
+          </p>
+
+          <div class="about-content">
+            <div class="about-image">
+              <div class="about-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+            </div>
+            <div class="about-text">
+              <h3>Halo, Saya Seorang Developer</h3>
+              <p>
+                Saya adalah seorang Fullstack Developer yang memiliki semangat
+                tinggi dalam membangun aplikasi web modern. Saya senang bekerja
+                di sisi frontend maupun backend untuk menciptakan solusi digital
+                yang menyeluruh.
+              </p>
+              <p>
+                Pendekatan saya menggabungkan keahlian teknis dengan kemampuan
+                memecahkan masalah secara kreatif, sehingga setiap proyek tidak
+                hanya berfungsi dengan baik, tetapi juga memberikan pengalaman
+                pengguna yang luar biasa.
+              </p>
+              <p>
+                Di luar aktivitas ngoding, saya senang mengeksplorasi teknologi
+                baru, berkontribusi pada proyek open-source, dan terus mengikuti
+                perkembangan tren industri terkini.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <h2 class="section-title">Kemampuan & Keahlian</h2>
+          <p class="section-subtitle">
+            Teknologi dan alat yang saya gunakan untuk mewujudkan ide menjadi
+            nyata
+          </p>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-header">
+                <div class="skill-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <h3>Web Development</h3>
+              </div>
+              <ul class="skill-list">
+                <li>HTML5 & CSS3</li>
+                <li>Bootstrap Framework</li>
+                <li>SQL Database</li>
+                <li>Laravel PHP</li>
+                <li>Nuxt.js</li>
+                <li>Git Version Control</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-header">
+                <div class="skill-icon">
+                  <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Design & Media</h3>
+              </div>
+              <ul class="skill-list">
+                <li>Figma UI/UX Design</li>
+                <li>Canva Graphics</li>
+                <li>CapCut Video Editing</li>
+                <li>Microsoft Visio</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-header">
+                <div class="skill-icon">
+                  <i class="fas fa-tools"></i>
+                </div>
+                <h3>Software Tools</h3>
+              </div>
+              <ul class="skill-list">
+                <li>Microsoft Office Suite</li>
+                <li>Microsoft Project</li>
+                <li>Document Processing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section projects">
+        <div class="container">
+          <h2 class="section-title">Proyek Unggulan</h2>
+          <p class="section-subtitle">
+            Kumpulan karya terbaru dan kontribusi saya
+          </p>
+
+    <div class="projects-grid">
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/infoev')">
+    <div class="project-header">
+      <h3 class="project-title">Website InfoEV</h3>
+      <p class="project-role">Fullstack Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Mengembangkan platform informasi kendaraan listrik dengan fitur interaktif dan optimalisasi keterlibatan pengguna.
+        Membangun modul frontend untuk meningkatkan trafik dan pengalaman pengguna.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Laravel</span>
+        <span class="tech-tag">PHP</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">Bootstrap</span>
+      </div>
+      <a href="https://github.com/HetyR/infoev" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/posyandubalita_kotakediri')">
+    <div class="project-header">
+      <h3 class="project-title">Sistem Informasi Posyandu</h3>
+      <p class="project-role">Fullstack Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Membangun sistem manajemen data kesehatan anak yang menyeluruh dengan penjadwalan imunisasi otomatis
+        dan pembuatan laporan untuk petugas kesehatan.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Laravel</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">Bootstrap</span>
+        <span class="tech-tag">PDF</span>
+      </div>
+      <a href="https://github.com/HetyR/posyandubalita_kotakediri" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/ProyekSistemInformasi')">
+    <div class="project-header">
+      <h3 class="project-title">Sistem Keanggotaan BEM</h3>
+      <p class="project-role">Fullstack Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Membangun sistem manajemen organisasi mahasiswa dengan fitur CRUD lengkap, pelacakan anggota,
+        dan dashboard laporan aktivitas.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Laravel</span>
+        <span class="tech-tag">Bootstrap</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">Admin Panel</span>
+      </div>
+      <a href="https://github.com/HetyR/ProyekSistemInformasi" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/MagestyOrganizer')">
+    <div class="project-header">
+      <h3 class="project-title">Web Profil Magesty Organizer</h3>
+      <p class="project-role">Frontend Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Mengembangkan website dinamis untuk event organizer menggunakan Nuxt.js
+        dengan desain responsif dan integrasi API Laravel yang mulus.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Nuxt.js</span>
+        <span class="tech-tag">Vue.js</span>
+        <span class="tech-tag">API</span>
+        <span class="tech-tag">Responsif</span>
+      </div>
+      <a href="https://github.com/HetyR/MagestyOrganizer" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/Landing-Page-Kopi-Sederhana')">
+    <div class="project-header">
+      <h3 class="project-title">Landing Page Kopi</h3>
+      <p class="project-role">Web Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Merancang tampilan interaktif untuk produk kopi dengan desain modern dan responsif,
+        yang dioptimalkan untuk memperkuat brand dan meningkatkan interaksi.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">Responsif</span>
+      </div>
+      <a href="https://github.com/HetyR/Landing-Page-Kopi-Sederhana" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="openGithub('https://github.com/HetyR/Landingpage')">
+    <div class="project-header">
+      <h3 class="project-title">Landing Page Fashion</h3>
+      <p class="project-role">Web Developer</p>
+    </div>
+    <div class="project-body">
+      <p class="project-description">
+        Membuat halaman promosi fashion yang bersih dan profesional dengan pengalaman pengguna optimal
+        serta desain yang berfokus pada konversi.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">UI/UX</span>
+        <span class="tech-tag">Mobile First</span>
+      </div>
+      <a href="https://github.com/HetyR/Landingpage" class="github-link" target="_blank">🔗 View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="container">
+          <div class="contact-content">
+     <h2 class="section-title">Mari Bekerja Sama</h2>
+<p class="section-subtitle">
+  Siap memulai proyek Anda berikutnya? Mari diskusikan bagaimana kita bisa mewujudkan ide-ide Anda.
+</p>
+
+
+            <div class="contact-grid">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>hetyoyi@gmail.com</p>
+              </div>
+              <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <h4>GitHub</h4>
+                <p>https://github.com/HetyR </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // GitHub project links
+      function openGithub(url) {
+        window.open(url, "_blank");
+      }
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Header background on scroll
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.background = "rgba(248, 250, 252, 0.98)";
+          header.style.borderBottom = "1px solid rgba(0, 0, 0, 0.1)";
+        } else {
+          header.style.background = "rgba(248, 250, 252, 0.95)";
+          header.style.borderBottom = "1px solid rgba(0, 0, 0, 0.05)";
+        }
+      });
+
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      // Observe elements for animation
+      document
+        .querySelectorAll(".skill-card, .project-card, .contact-item")
+        .forEach((el) => {
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
